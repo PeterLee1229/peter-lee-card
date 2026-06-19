@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="李冠毅 Peter Lee — PMP 專案經理 · 模擬系統 · VR/AR · AI 應用">
+  <title>李冠毅 · Peter Lee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --void:        #07090F;
+      --card:        #0F1628;
+      --surface:     #131C2E;
+      --gold:        #C8A84B;
+      --gold-light:  #E2C76A;
+      --gold-dim:    rgba(200,168,75,0.10);
+      --gold-border: rgba(200,168,75,0.22);
+      --text:        #CDD4E0;
+      --text-sub:    #758098;
+      --text-muted:  #3E4A5C;
+    }
+
+    body {
+      background: var(--void);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── Qimen 九宮 grid background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 50% 35%, rgba(46,74,122,0.18) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23C8A84B' stroke-width='0.4' opacity='0.07'%3E%3Ccircle cx='60' cy='60' r='52'/%3E%3Ccircle cx='60' cy='60' r='34'/%3E%3Cline x1='60' y1='8' x2='60' y2='112'/%3E%3Cline x1='8' y1='60' x2='112' y2='60'/%3E%3Cline x1='23' y1='23' x2='97' y2='97'/%3E%3Cline x1='97' y1='23' x2='23' y2='97'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, 120px 120px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      padding: 44px 32px 36px;
+      box-shadow:
+        0 0 80px rgba(200,168,75,0.05),
+        0 0 0 1px rgba(200,168,75,0.06) inset,
+        0 24px 64px rgba(0,0,0,0.65);
+      overflow: hidden;
+    }
+
+    /* Top gold glow line */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 18%; right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 14px rgba(200,168,75,0.6);
+    }
+
+    /* Corner ambient glow */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(200,168,75,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* ── Profile block ── */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 28px;
+    }
+
+    /* Astrolabe ring — the signature element */
+    .photo-ring {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      flex-shrink: 0;
+    }
+
+    .photo-ring::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(
+        transparent 0deg,
+        var(--gold) 60deg,
+        var(--gold-light) 120deg,
+        var(--gold) 180deg,
+        transparent 240deg,
+        rgba(200,168,75,0.2) 300deg,
+        transparent 360deg
+      );
+      animation: astrolabe 10s linear infinite;
+    }
+
+    @keyframes astrolabe {
+      to { transform: rotate(360deg); }
+    }
+
+    .photo-inner {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* ── Swap in your photo: uncomment the img tag below ── */
+    .photo-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder svg {
+      opacity: 0.35;
+    }
+
+    .name-block { text-align: center; }
+
+    .name-en {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      text-shadow: 0 0 24px rgba(200,168,75,0.28);
+    }
+
+    .name-zh {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-sub);
+      letter-spacing: 0.35em;
+      margin-top: 5px;
+    }
+
+    .title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 5px 14px;
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      background: var(--gold-dim);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .badge-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.55;
+    }
+
+    /* ── Qimen divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 24px;
+    }
+
+    .divider-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-border));
+    }
+
+    .divider-line.r {
+      background: linear-gradient(90deg, var(--gold-border), transparent);
+    }
+
+    /* ── Experience ── */
+    .experience { padding-bottom: 24px; }
+
+    .exp-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 15px;
+    }
+
+    .exp-item:last-child { margin-bottom: 0; }
+
+    .exp-node {
+      margin-top: 5px;
+      flex-shrink: 0;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(200,168,75,0.55);
+    }
+
+    .exp-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .exp-detail {
+      font-size: 11.5px;
+      font-weight: 300;
+      color: var(--text-sub);
+      margin-top: 3px;
+      line-height: 1.65;
+    }
+
+    /* ── Contact ── */
+    .contact {
+      border-top: 1px solid rgba(200,168,75,0.1);
+      padding-top: 20px;
+      padding-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: color 0.18s;
+    }
+
+    .contact-item:hover { color: var(--gold); }
+
+    .contact-icon {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .contact-item:hover .contact-icon {
+      background: rgba(200,168,75,0.18);
+      border-color: rgba(200,168,75,0.45);
+    }
+
+    .contact-icon svg {
+      width: 16px; height: 16px;
+      fill: var(--gold);
+    }
+
+    .contact-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1px;
+    }
+
+    .contact-value {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* ── QR section ── */
+    .qr-section {
+      border-top: 1px solid rgba(200,168,75,0.1);
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    #qr-code canvas,
+    #qr-code img {
+      border-radius: 8px;
+      display: block;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding-top: 18px;
+    }
+
+    .footer-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--gold-border);
+    }
+
+    .footer-line {
+      width: 28px; height: 1px;
+      background: var(--gold-border);
+    }
+
+    @media (max-width: 440px) {
+      .card { padding: 36px 22px 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-ring::before { animation: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ─ Profile ─ -->
+  <div class="profile">
+    <div class="photo-ring">
+      <div class="photo-inner">
+        <!-- ★ 換照片：將下方 img 的 src 改為你的照片路徑後取消註解 -->
+        <!-- <img src="photo.jpg" alt="李冠毅 Peter Lee"> -->
+        <div class="photo-placeholder">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <circle cx="26" cy="19" r="10" stroke="#C8A84B" stroke-width="1.2"/>
+            <path d="M6 48c0-11.046 8.954-20 20-20s20 8.954 20 20"
+                  stroke="#C8A84B" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="name-block">
+      <div class="name-en">PETER LEE</div>
+      <div class="name-zh">李　冠　毅</div>
+      <div style="display:flex;justify-content:center;margin-top:10px;">
+        <div class="title-badge">
+          <span>專案經理</span>
+          <span class="badge-dot"></span>
+          <span>PMP®</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─ Qimen divider ─ -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+      <circle cx="13" cy="13" r="11.5" stroke="#C8A84B" stroke-width="0.5" opacity="0.45"/>
+      <circle cx="13" cy="13" r="6.5"  stroke="#C8A84B" stroke-width="0.5" opacity="0.35"/>
+      <circle cx="13" cy="13" r="2"    fill="#C8A84B"   opacity="0.85"/>
+      <line x1="13" y1="1.5"  x2="13" y2="6.5"  stroke="#C8A84B" stroke-width="0.8"/>
+      <line x1="13" y1="19.5" x2="13" y2="24.5" stroke="#C8A84B" stroke-width="0.8"/>
+      <line x1="1.5"  y1="13" x2="6.5"  y2="13" stroke="#C8A84B" stroke-width="0.8"/>
+      <line x1="19.5" y1="13" x2="24.5" y2="13" stroke="#C8A84B" stroke-width="0.8"/>
+      <line x1="4.7"  y1="4.7"  x2="8.6"  y2="8.6"  stroke="#C8A84B" stroke-width="0.8"/>
+      <line x1="17.4" y1="17.4" x2="21.3" y2="21.3" stroke="#C8A84B" stroke-width="0.8"/>
+      <line x1="21.3" y1="4.7"  x2="17.4" y2="8.6"  stroke="#C8A84B" stroke-width="0.8"/>
+      <line x1="8.6"  y1="17.4" x2="4.7"  y2="21.3" stroke="#C8A84B" stroke-width="0.8"/>
+    </svg>
+    <div class="divider-line r"></div>
+  </div>
+
+  <!-- ─ Experience ─ -->
+  <div class="experience">
+    <div class="exp-item">
+      <div class="exp-node"></div>
+      <div>
+        <div class="exp-title">中華民國空軍　雷達修護 · MIS 管理</div>
+        <div class="exp-detail">服務逾十年，負責雷達系統維護、<br>資訊系統管理與技術訓練規劃</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-node"></div>
+      <div>
+        <div class="exp-title">模擬系統 · VR/AR 訓練 · AI 應用</div>
+        <div class="exp-detail">整合國防與民間訓練場域需求，<br>主導模擬系統與智慧化專案管理</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─ Contact ─ -->
+  <div class="contact">
+
+    <a class="contact-item" href="https://line.me/ti/p/YOUR_LINE_ID" target="_blank" rel="noopener">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.07 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">LINE</div>
+        <!-- ★ 將 YOUR_LINE_ID 替換為你的 LINE ID -->
+        <div class="contact-value">@your_line_id</div>
+      </div>
+    </a>
+
+    <a class="contact-item" href="https://instagram.com/YOUR_IG_HANDLE" target="_blank" rel="noopener">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Instagram · 奇門遁甲</div>
+        <!-- ★ 將 YOUR_IG_HANDLE 替換為你的 IG 帳號 -->
+        <div class="contact-value">@your_ig_handle</div>
+      </div>
+    </a>
+
+    <a class="contact-item" href="mailto:your@email.com">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Email</div>
+        <!-- ★ 替換為你的電子郵件 -->
+        <div class="contact-value">your@email.com</div>
+      </div>
+    </a>
+
+    <a class="contact-item" href="tel:+886900000000">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <!-- ★ 替換為你的電話號碼 -->
+        <div class="contact-value">+886-9xx-xxx-xxx</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ─ QR Code ─ -->
+  <div class="qr-section">
+    <div class="qr-label">掃描此頁</div>
+    <div id="qr-code"></div>
+    <div class="card-footer">
+      <div class="footer-dot"></div>
+      <div class="footer-line"></div>
+      <div class="footer-dot"></div>
+      <div class="footer-line"></div>
+      <div class="footer-dot"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  new QRCode(document.getElementById('qr-code'), {
+    text: window.location.href,
+    width: 96,
+    height: 96,
+    colorDark: '#C8A84B',
+    colorLight: '#0F1628',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+</script>
+</body>
+</html>
